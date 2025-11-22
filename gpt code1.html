@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M. Ukasha Umar - Portfolio</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0; padding: 0;
+  background: #f8fafc;
+  color: #333;
+  scroll-behavior: smooth;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px; background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky; top: 0; z-index: 100;
+}
+header nav {
+  display: flex; gap: 15px;
+}
+header nav a {
+  text-decoration: none; color: #333; font-weight: bold;
+}
+.menu-toggle {
+  display: none; font-size: 24px; background: none; border: none;
+}
+/* Existing styles (keep your existing code) */
+
+/* --- Animations --- */
+
+/* Fade-in for sections */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+section:nth-of-type(1) { animation-delay: 0.2s; }
+section:nth-of-type(2) { animation-delay: 0.4s; }
+section:nth-of-type(3) { animation-delay: 0.6s; }
+section:nth-of-type(4) { animation-delay: 0.8s; }
+
+/* Card hover animation */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Hero image gentle animation */
+.hero .profile {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Keep your responsive mobile menu */
+@media (max-width: 768px) {
+  header nav { display: none; flex-direction: column; background: #fff; position: absolute; top: 60px; right: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+  header nav.show { display: flex; }
+  .menu-toggle { display: block; }
+}
+
+.hero {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  padding: 50px 20px; text-align: center;
+  background: #eef2f7;
+}
+.hero .profile {
+  width: 150px; height: 150px;
+  border-radius: 50%; margin: 20px;
+}
+.highlight { color: #ff6600; }
+.btn {
+  display: inline-block; margin-top: 15px;
+  padding: 10px 20px; background: #ff6600; color: #fff;
+  text-decoration: none; border-radius: 5px;
+  transition: 0.3s;
+}
+.btn:hover { background: #e65c00; }
+section { padding: 40px 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.card img { width: 100%; border-radius: 10px; }
+form { display: grid; gap: 15px; max-width: 500px; margin: auto; }
+form input, form textarea {
+  padding: 12px; border: 1px solid #ccc; border-radius: 5px; width: 100%;
+}
+footer { text-align: center; padding: 20px; background: #222; color: #fff; }
+footer a { color: #ff6600; margin: 0 5px; }
+footer a{ text-decoration: none; font-family: tahoma; font-size: large;}
+footer a:hover{ color: #ccc;}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  header nav { display: none; flex-direction: column; background: #fff; position: absolute; top: 60px; right: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+  header nav.show { display: flex; }
+  .menu-toggle { display: block; }
+}
+
+  </style>
+</head>d
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>M. Ukasha Umar</h1>
+    <nav id="nav">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+      <a href="#whatsapp">whatsapp</a>
+    </nav>
+    <button class="menu-toggle" id="menuBtn">☰</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="c:\Users\DELL\Pictures\Saved Pictures\IMG-20250330-WA0007~3.jpg" alt="Ukasha Umar" class="profile" width="400">
+    <div>
+      <h2>Hi, I'm <span class="highlight">Ukasha Umar</span></h2>
+      <p>Graphic Designer · Content Creator · Web Developer</p>
+      <a href="#contact" class="btn">Hire Me</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>My Services</h2>
+    <div class="grid">
+      <div class="card">🎨 <h3>Graphic Design</h3><p>Branding, posters, social media assets, UI mockups.</p></div>
+      <div class="card">✍️ <h3>Content Creating</h3><p>Videos, editing, strategy, storytelling.</p></div>
+      <div class="card">💻 <h3>Web Development</h3><p>Responsive websites, landing pages, CMS integration.</p></div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Selected Projects</h2>
+    <div class="grid">
+      <div class="card"><img src="c:\Users\DELL\Downloads\download (4).jpeg" alt="400"><h3>Graphics - Design</h3></div>
+      <div class="card"><img src="c:\Users\DELL\Downloads\Screenshot_12-9-2025_211210_.jpeg" alt="400"><h3>Landing Page – EduSite</h3></div>
+      <div class="card"><img src="c:\Users\DELL\Documents\WhatsApp Image 2025-09-14 at 14.56.29_4bae3b0d.jpg" alt="400"><h3>logo Designs</h3></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm" action="https://formspree.io/f/your-id" method="POST">
+      <input type="text" name="name" id="name" placeholder="Your Name" required>
+      <input type="email" name="email" id="email" placeholder="Your Email" required>
+      <textarea name="message" id="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+      <p id="formMsg"></p>
+    </form>
+  </section>
+
+  <!-- whatsapp -->
+   <section id="whatsapp">
+    <h2>chat me</h2>
+    <div class="grid">
+     <p><b>07077683208</b></p>
+    </div>
+   </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 M. Ukasha Umar | Follow me: 
+      <a href="#">Instagram: ukasha umar</a> · 
+      <a href="#">07077683208</a>
+      <a href="#">facebook:ukasha umar</a>
+    </p>
+  </footer>
+
+  <script src="script.js">
+  </script>
+</body>
+</html>
