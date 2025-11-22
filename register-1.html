@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a registration form</title>
+  <style>
+    /*General style*/
+    section{
+      padding: 2rem;
+      max-width: 280px;
+      margin: auto;
+    }
+
+    .card{
+      background-color: aliceblue;
+      border: 10px;
+      box-shadow: 0 2px 5px #000;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    nav{
+      background-color: aquamarine;
+      text-align: end;
+      border: #000;
+      box-shadow: 0 2px 4px #00ff;
+    }
+
+    nav a{
+      text-decoration: none;
+      font-weight: bold;
+      color: rgb(91, 21, 148);
+      margin: 0 5px;
+    }
+
+    input{
+      color: navy;
+      background-color: rgb(164, 192, 192);
+    }
+
+    label{
+      color: navy;
+      border: #000;
+      text-shadow: #000;
+      font-family: tahoma;
+    }
+
+    select{
+      color: rgb(110, 175, 25);
+      font-size: small;
+      font-family: arial;
+    }
+  </style>
+</head>
+<body>
+   <section>
+    <h2>RIGISTER NOW</h2>
+     <nav>
+      <a href="#sign up">sign up</a>
+      <a href="#log in">log in</a>
+    </nav>
+    <div class="register">
+      <div class="card">
+        <h3>SIGN UP</h3>
+         <form action="">
+      <label for="email or phone number"><b>EMAIL/PHONE NUMBER</b></label><br>
+      <input type="text" id="email or phone number" placeholder="email or phone" required><br>
+      <label for="surname"><b>SURNAME</b></label><br>
+      <input type="text" id="surname" placeholder="enter your surname" required><br>
+      <label for="first name"><b>FIRST NAME</b></label><br>
+      <input type="text" id="first name" placeholder="enter your first name" required><br>
+      <label for="password"><b>PASSWORD</b></label><br>
+      <input type="password" id="password" placeholder="set a password" required max="6"><br>
+      <select name="options" id="options">
+        <option value="select gender">select gender</option>
+        <option value="male">male</option>
+        <option value="female">female</option>
+        <option value="gay">gay</option>
+        <option value="lessbian">lessbian</option>
+        <input type="submit">
+      </select>
+    </form>
+    <input type="checkbox" id="c1">
+    <label for="c1">accept terms and condition</label>
+      </div>
+    </div>
+    
+   </section>
+</body>
+</html>

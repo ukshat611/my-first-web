@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Falling Objects</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #87ceeb, #ffffff);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .game {
+      position: relative;
+      width: 500px;
+      height: 600px;
+      background: #f0f0f0;
+      border: 5px solid #333;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .basket {
+      position: absolute;
+      bottom: 10px;
+      left: 220px;
+      width: 60px;
+      height: 40px;
+      background: brown;
+      border-radius: 5px;
+    }
+
+    .object {
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .scoreboard {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 28px;
+      font-weight: bold;
+      color: darkred;
+      display: none;
+    }
+
+    .btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 24px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn:hover {
+      background: #27ae60;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <div class="basket" id="basket"></div>
+    <div class="scoreboard" id="scoreboard">Score: 0 | Lives: 3</div>
+    <div class="message" id="message">Game Over!</div>
+    <button class="btn" id="restartBtn">Restart</button>
+  </div>
+
+  <script>
+    const game = document.querySelector(".game");
+    const basket = document.getElementById("basket");
+    const scoreboard = document.getElementById("scoreboard");
+    const message = document.getElementById("message");
+    const restartBtn = document.getElementById("restartBtn");
+
+    let score, lives, basketX, gameOver;
+
+    function initGame() {
+      score = 0;
+      lives = 3;
+      basketX = 220;
+      gameOver = false;
+      basket.style.left = basketX + "px";
+      scoreboard.textContent = "Score: 0 | Lives: 3";
+      message.style.display = "none";
+      restartBtn.style.display = "none";
+      createObject();
+    }
+
+    // Move basket with arrow keys
+    document.addEventListener("keydown", (e) => {
+      if (gameOver) return;
+      if (e.key === "ArrowLeft" && basketX > 0) {
+        basketX -= 20;
+      }
+      if (e.key === "ArrowRight" && basketX < 440) {
+        basketX += 20;
+      }
+      basket.style.left = basketX + "px";
+    });
+
+    // Create falling objects
+    function createObject() {
+      if (gameOver) return;
+
+      const object = document.createElement("div");
+      object.classList.add("object");
+      object.style.left = Math.floor(Math.random() * 470) + "px";
+      game.appendChild(object);
+
+      let objectY = 0;
+      const fall = setInterval(() => {
+        if (gameOver) {
+          clearInterval(fall);
+          object.remove();
+          return;
+        }
+
+        objectY += 5;
+        object.style.top = objectY + "px";
+
+        // Collision detection
+        const basketRect = basket.getBoundingClientRect();
+        const objectRect = object.getBoundingClientRect();
+
+        if (
+          objectRect.bottom >= basketRect.top &&
+          objectRect.left < basketRect.right &&
+          objectRect.right > basketRect.left
+        ) {
+          clearInterval(fall);
+          object.remove();
+          score++;
+          scoreboard.textContent = "Score: " + score + " | Lives: " + lives;
+        }
+
+        // Missed object
+        if (objectY > 600) {
+          clearInterval(fall);
+          object.remove();
+          lives--;
+          scoreboard.textContent = "Score: " + score + " | Lives: " + lives;
+          if (lives <= 0) {
+            endGame();
+          }
+        }
+      }, 30);
+
+      // Keep spawning objects
+      setTimeout(createObject, Math.random() * 1500 + 500);
+    }
+
+    // End game
+    function endGame() {
+      gameOver = true;
+      message.style.display = "block";
+      message.textContent = "Game Over! Final Score: " + score;
+      restartBtn.style.display = "block";
+    }
+
+    // Restart button
+    restartBtn.addEventListener("click", () => {
+      // remove leftover objects
+      document.querySelectorAll(".object").forEach(obj => obj.remove());
+      initGame();
+    });
+
+    // Start game
+    initGame();
+  </script>
+</body>
+</html>
